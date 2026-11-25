@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Client;
 import tn.esprit.autoloc.domain.Reservation;
@@ -10,6 +11,8 @@ import tn.esprit.autoloc.repository.IClientRepository;
 import tn.esprit.autoloc.repository.IReservationRepository;
 import tn.esprit.autoloc.repository.IVehiculeRepository;
 import tn.esprit.autoloc.web.dto.ReservationDTO;
+import tn.esprit.autoloc.web.dto.ReservationResponseDTO;
+import tn.esprit.autoloc.web.dto.ReservationWithContratRequestDTO;
 import tn.esprit.autoloc.web.mapper.ReservationMapper;
 
 import java.util.List;
@@ -22,6 +25,8 @@ public class ReservationServiceImpl implements IReservationService {
     private final IVehiculeRepository vehiculeRepository;
     private final IClientRepository clientRepository;
     private final ReservationMapper reservationMapper;
+    @Lazy
+    private final IAffectationService affectationService;
 
     private void validateReservation(ReservationDTO dto) {
         if (dto.getDateDebut() != null && dto.getDateFin() != null
@@ -98,5 +103,15 @@ public class ReservationServiceImpl implements IReservationService {
             throw new ResourceNotFoundException("Reservation", id);
         }
         reservationRepository.deleteById(id);
+    }
+
+    @Override
+    public ReservationResponseDTO affecterReservationAClient(Long idReservation, String nom, String prenom) {
+        return affectationService.affecterReservationAClient(idReservation, nom, prenom);
+    }
+
+    @Override
+    public ReservationResponseDTO creerReservationEtContratAssocie(ReservationWithContratRequestDTO requestDTO) {
+        return affectationService.creerReservationEtContratAssocie(requestDTO);
     }
 }

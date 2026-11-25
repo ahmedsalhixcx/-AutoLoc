@@ -462,6 +462,88 @@
           }
         }
       ]
+    },
+    {
+      "name": "Affectations",
+      "item": [
+        {
+          "name": "1. Affecter réservation à client",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/affectations/reservations/1/client?nom=Ben%20Salah&prenom=Mohamed",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "affectations", "reservations", "1", "client"],
+              "query": [
+                { "key": "nom", "value": "Ben Salah" },
+                { "key": "prenom", "value": "Mohamed" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "2. Affecter véhicule à équipement",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/affectations/vehicules/1/equipements/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "affectations", "vehicules", "1", "equipements", "1"]
+            }
+          }
+        },
+        {
+          "name": "3. Affecter maintenance à véhicule",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/affectations/vehicules/maintenance?description=Vidange+moteur&immatriculation=123-TUNIS-456",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "affectations", "vehicules", "maintenance"],
+              "query": [
+                { "key": "description", "value": "Vidange moteur" },
+                { "key": "immatriculation", "value": "123-TUNIS-456" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "4. Affecter contrat à réservation",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/affectations/contrats/reservation?dateSignature=2026-11-01&dateDebut=2026-11-05&dateFin=2026-11-10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "affectations", "contrats", "reservation"],
+              "query": [
+                { "key": "dateSignature", "value": "2026-11-01" },
+                { "key": "dateDebut", "value": "2026-11-05" },
+                { "key": "dateFin", "value": "2026-11-10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "5. Créer réservation et contrat associé",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"2026-12-01\",\n  \"dateFin\": \"2026-12-10\",\n  \"statut\": \"CONFIRMEE\",\n  \"idVehicule\": 1,\n  \"idClient\": 1,\n  \"dateSignature\": \"2026-11-30\",\n  \"montantTotal\": 850.00,\n  \"valide\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/affectations/reservations-avec-contrat",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "affectations", "reservations-avec-contrat"]
+            }
+          }
+        }
+      ]
     }
   ]
 }

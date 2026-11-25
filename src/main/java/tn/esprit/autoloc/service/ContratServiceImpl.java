@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Contrat;
 import tn.esprit.autoloc.domain.Paiement;
@@ -14,6 +15,7 @@ import tn.esprit.autoloc.web.mapper.ContratMapper;
 import tn.esprit.autoloc.web.mapper.PaiementMapper;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,6 +27,8 @@ public class ContratServiceImpl implements IContratService {
     private final IReservationRepository reservationRepository;
     private final ContratMapper contratMapper;
     private final PaiementMapper paiementMapper;
+    @Lazy
+    private final IAffectationService affectationService;
 
     private void validateContrat(ContratDTO dto) {
         if (dto.getMontantTotal() != null && dto.getMontantTotal().compareTo(BigDecimal.ZERO) < 0) {
@@ -98,5 +102,10 @@ public class ContratServiceImpl implements IContratService {
             throw new ResourceNotFoundException("Contrat", id);
         }
         contratRepository.deleteById(id);
+    }
+
+    @Override
+    public ContratDTO affecterContratAReservation(LocalDate dateSignature, LocalDate dateDebut, LocalDate dateFin) {
+        return affectationService.affecterContratAReservation(dateSignature, dateDebut, dateFin);
     }
 }

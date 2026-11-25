@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.Equipement;
@@ -25,6 +26,8 @@ public class VehiculeServiceImpl implements IVehiculeService {
     private final IAgenceRepository agenceRepository;
     private final IEquipementRepository equipementRepository;
     private final VehiculeMapper vehiculeMapper;
+    @Lazy
+    private final IAffectationService affectationService;
 
     private void validateVehicule(VehiculeDTO dto) {
         if (dto.getTarifJournalier() != null && dto.getTarifJournalier().compareTo(BigDecimal.ZERO) < 0) {
@@ -101,5 +104,15 @@ public class VehiculeServiceImpl implements IVehiculeService {
             throw new ResourceNotFoundException("Vehicule", id);
         }
         vehiculeRepository.deleteById(id);
+    }
+
+    @Override
+    public VehiculeDTO affecterVehiculeAEquipement(Long idVehicule, Long idEquipement) {
+        return affectationService.affecterVehiculeAEquipement(idVehicule, idEquipement);
+    }
+
+    @Override
+    public VehiculeDTO affecterMaintenanceAvehicule(String description, String immatriculation) {
+        return affectationService.affecterMaintenanceAvehicule(description, immatriculation);
     }
 }
