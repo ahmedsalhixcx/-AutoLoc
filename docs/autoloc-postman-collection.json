@@ -544,6 +544,35 @@
           }
         }
       ]
+    },
+    {
+      "name": "Schedulers",
+      "item": [
+        {
+          "name": "1. Tester Scheduler Contrats 48h (7h du matin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/schedulers/contrats-echeance-48h",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schedulers", "contrats-echeance-48h"]
+            }
+          }
+        },
+        {
+          "name": "2. Tester Scheduler Libérer Véhicules (1h du matin)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/schedulers/liberer-vehicules-locations-terminees",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schedulers", "liberer-vehicules-locations-terminees"]
+            }
+          }
+        }
+      ]
     }
   ]
 }
