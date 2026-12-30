@@ -14,6 +14,10 @@ public interface IContratRepository extends JpaRepository<Contrat, Long> {
     Optional<Contrat> findFirstByDateSignature(LocalDate dateSignature);
     Optional<Contrat> findFirstByDateSignatureAndReservationIsNull(LocalDate dateSignature);
 
+    // Atelier 9 - Requête Keyword 1 : Contrats d'un client par son nom et son prénom
+    List<Contrat> findByReservationClientNomAndReservationClientPrenom(String nom, String prenom);
+
+    // Atelier 8 & 9 - Requête JPQL 3 : Contrats arrivant à échéance sous N heures
     @Query("SELECT c FROM Contrat c JOIN FETCH c.reservation r LEFT JOIN FETCH r.client LEFT JOIN FETCH r.vehicule " +
            "WHERE r.dateFin BETWEEN :today AND :dateMax AND r.statut <> :statutTerminee AND r.statut <> :statutAnnulee")
     List<Contrat> findContratsArrivantAEcheance(

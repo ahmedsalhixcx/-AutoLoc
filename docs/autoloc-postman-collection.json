@@ -573,6 +573,117 @@
           }
         }
       ]
+    },
+    {
+      "name": "Recherches (Atelier 9)",
+      "item": [
+        {
+          "name": "Keyword 1 - Contrats d'un client (nom et prénom)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recherches/keyword/contrats-client?nom=Ben%20Salah&prenom=Mohamed",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "recherches", "keyword", "contrats-client"],
+              "query": [
+                { "key": "nom", "value": "Ben Salah" },
+                { "key": "prenom", "value": "Mohamed" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Keyword 2 - Réservations client & véhicule entre 2 dates (tri desc)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recherches/keyword/reservations-client-vehicule?idClient=1&idVehicule=1&dateDebut=2026-01-01&dateFin=2026-12-31",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "recherches", "keyword", "reservations-client-vehicule"],
+              "query": [
+                { "key": "idClient", "value": "1" },
+                { "key": "idVehicule", "value": "1" },
+                { "key": "dateDebut", "value": "2026-01-01" },
+                { "key": "dateFin", "value": "2026-12-31" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Keyword 3 - Agences avec contrat > montant",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recherches/keyword/agences-contrat-superieur?montant=200",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "recherches", "keyword", "agences-contrat-superieur"],
+              "query": [
+                { "key": "montant", "value": "200" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "JPQL 1 - Véhicules disponibles (ville, catégorie, période)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recherches/jpql/vehicules-disponibles?ville=Tunis&categorie=BERLINE&dateDebut=2026-12-01&dateFin=2026-12-10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "recherches", "jpql", "vehicules-disponibles"],
+              "query": [
+                { "key": "ville", "value": "Tunis" },
+                { "key": "categorie", "value": "BERLINE" },
+                { "key": "dateDebut", "value": "2026-12-01" },
+                { "key": "dateFin", "value": "2026-12-10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "JPQL 2 - Chiffre d'affaires par agence",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recherches/jpql/chiffre-affaires-agences",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "recherches", "jpql", "chiffre-affaires-agences"]
+            }
+          }
+        },
+        {
+          "name": "JPQL 3 - Contrats arrivant à échéance sous N heures",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recherches/jpql/contrats-echeance?nbHeures=48",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "recherches", "jpql", "contrats-echeance"],
+              "query": [
+                { "key": "nbHeures", "value": "48" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "JPQL 4 - Top 5 clients par nombre de réservations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recherches/jpql/top-5-clients",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "recherches", "jpql", "top-5-clients"]
+            }
+          }
+        }
+      ]
     }
   ]
 }
